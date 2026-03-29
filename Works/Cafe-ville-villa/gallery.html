@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cafe Ville Villa Gallery — Explore photos of our vibrant interiors, delicious food, colorful ambiance, and happy moments at Vapi's most popular pure vegetarian cafe." />
+  <title>Gallery | Cafe Ville Villa — Pure Veg Cafe, Vapi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/cafe_logo.png" alt="Cafe Ville Villa Logo" class="logo-img" />
+        <span class="logo-text">Cafe <span class="logo-accent">Ville Villa</span></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link">Menu</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
+        <li><a href="testimonials.html" class="nav-link">Reviews</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="contact.html" class="nav-cta">Reserve a Table</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <span class="section-tag">Visual Story</span>
+    <h1>Our <span class="gradient-text">Gallery</span></h1>
+    <p>A visual feast of our vibrant space, mouth-watering dishes, and unforgettable moments at Cafe Ville Villa.</p>
+  </div>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="container">
+
+      <!-- Gallery Filter -->
+      <div class="menu-filters">
+        <button class="filter-btn active" onclick="filterGallery('all')" id="gfilter-all">All</button>
+        <button class="filter-btn" onclick="filterGallery('food')" id="gfilter-food">🍕 Food</button>
+        <button class="filter-btn" onclick="filterGallery('drinks')" id="gfilter-drinks">🥤 Drinks</button>
+        <button class="filter-btn" onclick="filterGallery('ambiance')" id="gfilter-ambiance">🎨 Ambiance</button>
+      </div>
+
+      <!-- Masonry Gallery Grid -->
+      <div class="gallery-grid" id="gallery-grid">
+
+        <div class="gallery-item tall" data-category="ambiance" data-aos="fade-up">
+          <img src="images/cafe_ambiance.png" alt="Cafe Ville Villa Vibrant Interior" loading="lazy" />
+          <div class="gallery-overlay"><span>🎨 Vibrant Interiors</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="food" data-aos="fade-up" data-aos-delay="100">
+          <img src="images/menu_pizza.png" alt="Mac N Cheese Pizza" loading="lazy" />
+          <div class="gallery-overlay"><span>🍕 Mac N Cheese Pizza</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="drinks" data-aos="fade-up" data-aos-delay="200">
+          <img src="images/menu_drinks.png" alt="Signature Mojitos" loading="lazy" />
+          <div class="gallery-overlay"><span>🍹 Signature Mojitos</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="food" data-aos="fade-up">
+          <img src="images/menu_pasta.png" alt="CVV Special Pasta" loading="lazy" />
+          <div class="gallery-overlay"><span>🍝 CVV Special Pasta</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="food" data-aos="fade-up" data-aos-delay="100">
+          <img src="images/menu_sandwich.png" alt="Bombay Grilled Sandwich" loading="lazy" />
+          <div class="gallery-overlay"><span>🥪 Bombay Grilled Sandwich</span></div>
+        </div>
+
+        <div class="gallery-item tall" data-category="ambiance" data-aos="fade-up" data-aos-delay="200">
+          <img src="images/cafe_outdoor.png" alt="Cafe Exterior Night View" loading="lazy" />
+          <div class="gallery-overlay"><span>🌙 Cafe Exterior – Night</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="food" data-aos="fade-up">
+          <img src="images/menu_chinese_bhel.png" alt="Chinese Bhel" loading="lazy" />
+          <div class="gallery-overlay"><span>🥡 Chinese Bhel</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="food" data-aos="fade-up" data-aos-delay="100">
+          <img src="images/hero_food.png" alt="CVV Signature Food Spread" loading="lazy" />
+          <div class="gallery-overlay"><span>🍽️ Signature Spread</span></div>
+        </div>
+
+        <div class="gallery-item" data-category="drinks" data-aos="fade-up" data-aos-delay="200">
+          <img src="images/menu_drinks.png" alt="Fresh Milkshakes" loading="lazy" />
+          <div class="gallery-overlay"><span>🥤 Thick Milkshakes</span></div>
+        </div>
+
+      </div>
+
+      <!-- ===== COMMUNITY PHOTO UPLOAD SECTION ===== -->
+      <section class="community-upload-section" id="share-moments">
+
+        <!-- Section Header -->
+        <div class="community-header">
+          <span class="section-tag">📸 Community Wall</span>
+          <h2 class="section-title">Share Your <span class="gradient-text">CVV Moments</span></h2>
+          <p class="section-desc">Visited us? Upload your photo and become part of our community gallery! Your memory stays here forever.</p>
+        </div>
+
+        <!-- Upload Card -->
+        <div class="upload-card" id="upload-card">
+          <form id="community-form" novalidate>
+
+            <!-- Drop Zone -->
+            <label class="drop-zone" id="drop-zone" for="photo-input">
+              <div class="drop-zone-inner" id="drop-zone-inner">
+                <div class="drop-icon">📷</div>
+                <p class="drop-title">Click or drag & drop your photo here</p>
+                <p class="drop-sub">JPG, PNG, WEBP — max 5 MB</p>
+              </div>
+              <img id="photo-preview" class="photo-preview" src="" alt="Preview" />
+            </label>
+            <input type="file" id="photo-input" name="photo" accept="image/*" style="display:none" required />
+
+            <!-- Fields Row -->
+            <div class="upload-fields">
+              <div class="form-group">
+                <label for="uploader-name">Your Name *</label>
+                <input type="text" id="uploader-name" placeholder="e.g. Priya Patel" maxlength="40" required />
+              </div>
+              <div class="form-group">
+                <label for="uploader-caption">Caption</label>
+                <input type="text" id="uploader-caption" placeholder='e.g. "Best pasta in Vapi! 😍"' maxlength="80" />
+              </div>
+            </div>
+
+            <!-- Error -->
+            <p class="upload-error" id="upload-error"></p>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-primary upload-submit" id="upload-submit-btn">
+              <span id="upload-btn-text">🚀 Share My Photo</span>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- Community Gallery Grid -->
+        <div class="community-gallery-wrap">
+          <div class="community-count-bar">
+            <span id="community-count-label">Community Photos</span>
+            <button class="clear-all-btn" id="clear-all-btn" onclick="clearAllPhotos()" style="display:none">🗑️ Clear All</button>
+          </div>
+
+          <!-- Empty State -->
+          <div class="community-empty" id="community-empty">
+            <div class="empty-icon">🌿</div>
+            <p>No community photos yet. Be the first to share your CVV moment!</p>
+          </div>
+
+          <!-- Photos Grid -->
+          <div class="community-grid" id="community-grid"></div>
+        </div>
+
+      </section>
+      <!-- ===== END COMMUNITY SECTION ===== -->
+
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">×</button>
+    <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="images/cafe_logo.png" alt="CVV Logo" />
+          <span>Cafe Ville Villa</span>
+        </div>
+        <p>Vapi's most vibrant pure vegetarian cafe. Where every bite tells a story.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" id="instagram-footer">📷</a>
+          <a href="#" class="social-link" id="facebook-footer">👍</a>
+          <a href="tel:+916359166555" class="social-link" id="phone-footer">📞</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="testimonials.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-hours">
+        <h4>Opening Hours</h4>
+        <div class="hours-table">
+          <div class="hours-row"><span>Monday – Sunday</span><span>11:00 AM – 11:00 PM</span></div>
+          <div class="hours-row highlight"><span>Every Day</span><span>Open 365 Days</span></div>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 Shop No. 6, 7, 9, 1st Floor, The Grand Edge Comm., NH8, Gunjan Road, Vapi, Gujarat 396195</p>
+        <p>📞 <a href="tel:+916359166555">+91 63591 66555</a></p>
+        <p>📞 <a href="tel:+919892951487">+91 98929 51487</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2018 – 2025 Cafe Ville Villa. All Rights Reserved. Owned by Palak Shah & Anmol Gawde.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    /* ============================================================
+       GALLERY FILTER
+    ============================================================ */
+    function filterGallery(category) {
+      const items = document.querySelectorAll('.gallery-item');
+      const btns  = document.querySelectorAll('.filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      document.querySelector(`[onclick="filterGallery('${category}')"]`).classList.add('active');
+      items.forEach(item => {
+        const cat = item.getAttribute('data-category');
+        item.style.display = (category === 'all' || cat === category) ? '' : 'none';
+      });
+    }
+
+    /* ============================================================
+       COMMUNITY PHOTO WALL
+    ============================================================ */
+    const STORAGE_KEY = 'cvv_community_photos';
+
+    /* --- Load photos from localStorage --- */
+    function loadPhotos() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch { return []; }
+    }
+
+    /* --- Save photos to localStorage --- */
+    function savePhotos(photos) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(photos)); }
+      catch (e) {
+        showError('Storage full. Please clear some photos first.');
+      }
+    }
+
+    /* --- Render the community grid --- */
+    function renderCommunityGrid() {
+      const photos = loadPhotos();
+      const grid   = document.getElementById('community-grid');
+      const empty  = document.getElementById('community-empty');
+      const label  = document.getElementById('community-count-label');
+      const clearBtn = document.getElementById('clear-all-btn');
+
+      grid.innerHTML = '';
+
+      if (!photos.length) {
+        empty.style.display  = 'block';
+        grid.style.display   = 'none';
+        clearBtn.style.display = 'none';
+        label.textContent = 'Community Photos';
+        return;
+      }
+
+      empty.style.display  = 'none';
+      grid.style.display   = 'grid';
+      clearBtn.style.display = 'inline-flex';
+      label.textContent = `Community Photos (${photos.length})`;
+
+      photos.forEach((photo, index) => {
+        const card = document.createElement('div');
+        card.className = 'community-photo-card';
+        card.innerHTML = `
+          <div class="community-photo-wrap">
+            <img src="${photo.dataUrl}" alt="${photo.caption || 'CVV Moment'}" loading="lazy" />
+            <div class="community-photo-overlay">
+              <button class="community-view-btn" onclick="openCommunityLightbox(${index})" aria-label="View full size">
+                🔍
+              </button>
+              <button class="community-delete-btn" onclick="deletePhoto(${index})" aria-label="Delete photo">
+                🗑️
+              </button>
+            </div>
+          </div>
+          <div class="community-photo-info">
+            <span class="community-photo-name">📷 ${escapeHtml(photo.name)}</span>
+            ${photo.caption ? `<span class="community-photo-caption">"${escapeHtml(photo.caption)}"</span>` : ''}
+            <span class="community-photo-date">${photo.date}</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* --- Open lightbox for community photo --- */
+    function openCommunityLightbox(index) {
+      const photos  = loadPhotos();
+      const photo   = photos[index];
+      const lb      = document.getElementById('lightbox');
+      const lbImg   = document.getElementById('lightbox-img');
+      const lbCap   = document.getElementById('lightbox-caption');
+      lbImg.src     = photo.dataUrl;
+      lbImg.alt     = photo.caption || 'CVV Moment';
+      lbCap.textContent = photo.caption ? `"${photo.caption}" — ${photo.name}` : photo.name;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* --- Delete a photo --- */
+    function deletePhoto(index) {
+      const photos = loadPhotos();
+      photos.splice(index, 1);
+      savePhotos(photos);
+      renderCommunityGrid();
+    }
+
+    /* --- Clear all community photos --- */
+    function clearAllPhotos() {
+      if (!confirm('Remove all community photos? This cannot be undone.')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderCommunityGrid();
+    }
+
+    /* --- Escape HTML --- */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* --- Show validation error --- */
+    function showError(msg) {
+      const err = document.getElementById('upload-error');
+      err.textContent = msg;
+      err.style.display = msg ? 'block' : 'none';
+    }
+
+    /* ============================================================
+       DROP ZONE INTERACTIONS
+    ============================================================ */
+    const dropZone   = document.getElementById('drop-zone');
+    const fileInput  = document.getElementById('photo-input');
+    const preview    = document.getElementById('photo-preview');
+    const dropInner  = document.getElementById('drop-zone-inner');
+
+    let selectedFile = null;
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith('image/')) {
+        showError('Please select a valid image file (JPG, PNG, WEBP).');
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showError('File is too large. Maximum size is 5 MB.');
+        return;
+      }
+      showError('');
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.src = e.target.result;
+        preview.style.display  = 'block';
+        dropInner.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files[0]) handleFile(fileInput.files[0]);
+    });
+
+    /* Drag & Drop */
+    dropZone.addEventListener('dragover', e => {
+      e.preventDefault();
+      dropZone.classList.add('drag-over');
+    });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if (file) { fileInput.files = e.dataTransfer.files; handleFile(file); }
+    });
+
+    /* ============================================================
+       FORM SUBMIT
+    ============================================================ */
+    document.getElementById('community-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('uploader-name').value.trim();
+      const caption = document.getElementById('uploader-caption').value.trim();
+      const btnText = document.getElementById('upload-btn-text');
+
+      if (!selectedFile)  { showError('Please choose a photo first.'); return; }
+      if (!name)          { showError('Please enter your name.'); return; }
+      showError('');
+
+      /* Compress & store */
+      btnText.textContent = '⏳ Uploading…';
+      document.getElementById('upload-submit-btn').disabled = true;
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        /* Compress to max 800px wide via canvas */
+        const img = new Image();
+        img.onload = function() {
+          const maxW   = 800;
+          const scale  = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width  = img.width  * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          const photos = loadPhotos();
+          photos.unshift({
+            dataUrl,
+            name,
+            caption,
+            date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+          });
+          savePhotos(photos);
+          renderCommunityGrid();
+
+          /* Reset form */
+          document.getElementById('community-form').reset();
+          preview.src = '';
+          preview.style.display  = 'none';
+          dropInner.style.display = 'flex';
+          selectedFile = null;
+          btnText.textContent = '✅ Shared! Add Another';
+          document.getElementById('upload-submit-btn').disabled = false;
+
+          /* Scroll into community grid */
+          document.getElementById('community-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+          setTimeout(() => { btnText.textContent = '🚀 Share My Photo'; }, 3000);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(selectedFile);
+    });
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+    renderCommunityGrid();
+
+  </script>
+
+  <!-- Community Upload Styles -->
+  <style>
+    /* ===== Wrapper ===== */
+    .community-upload-section {
+      margin-top: 70px;
+      padding: 60px 0 20px;
+      border-top: 1px solid var(--dark-4);
+    }
+
+    .community-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /* ===== Upload Card ===== */
+    .upload-card {
+      background: var(--dark-3);
+      border: 1px solid var(--dark-4);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      max-width: 760px;
+      margin: 0 auto 56px;
+    }
+
+    /* ===== Drop Zone ===== */
+    .drop-zone {
+      display: block;
+      border: 2px dashed var(--dark-4);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: border-color 0.25s, background 0.25s;
+      overflow: hidden;
+      position: relative;
+      min-height: 180px;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      border-color: var(--primary);
+      background: rgba(245,158,11,0.05);
+    }
+
+    .drop-zone-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 40px 24px;
+      pointer-events: none;
+    }
+
+    .drop-icon { font-size: 2.6rem; }
+
+    .drop-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .drop-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin: 0;
+    }
+
+    .photo-preview {
+      display: none;
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: calc(var(--radius-md) - 4px);
+    }
+
+    /* ===== Upload Fields ===== */
+    .upload-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .upload-error {
+      display: none;
+      color: #f87171;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 6px 0 14px;
+      padding: 10px 14px;
+      background: rgba(248,113,113,0.08);
+      border: 1px solid rgba(248,113,113,0.25);
+      border-radius: var(--radius-sm);
+    }
+
+    .upload-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    /* ===== Community Count Bar ===== */
+    .community-count-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 0 4px;
+    }
+
+    #community-count-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .clear-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      background: rgba(248,113,113,0.1);
+      border: 1px solid rgba(248,113,113,0.25);
+      border-radius: var(--radius-xl);
+      color: #f87171;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .clear-all-btn:hover {
+      background: rgba(248,113,113,0.2);
+    }
+
+    /* ===== Empty State ===== */
+    .community-empty {
+      text-align: center;
+      padding: 60px 24px;
+      display: block;
+    }
+
+    .empty-icon { font-size: 3rem; margin-bottom: 14px; }
+
+    .community-empty p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Community Photo Grid ===== */
+    .community-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .community-photo-card {
+      background: var(--dark-3);
+      border: 1px solid var(--dark-4);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .community-photo-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .community-photo-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .community-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .community-photo-card:hover .community-photo-wrap img {
+      transform: scale(1.05);
+    }
+
+    .community-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13,12,10,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .community-photo-card:hover .community-photo-overlay { opacity: 1; }
+
+    .community-view-btn,
+    .community-delete-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .community-view-btn {
+      background: rgba(245,158,11,0.85);
+    }
+
+    .community-delete-btn {
+      background: rgba(248,113,113,0.85);
+    }
+
+    .community-view-btn:hover,
+    .community-delete-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .community-photo-info {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .community-photo-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .community-photo-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .community-photo-date {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* ===== Lightbox Caption ===== */
+    .lightbox-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13,12,10,0.85);
+      border: 1px solid var(--dark-4);
+      padding: 10px 24px;
+      border-radius: var(--radius-xl);
+      font-size: 0.875rem;
+      color: var(--text);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .upload-card { padding: 20px; }
+      .upload-fields { grid-template-columns: 1fr; }
+      .community-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .community-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cafe Ville Villa Menu — Explore our pure vegetarian menu featuring Chinese Bhel, Mac N Cheese Pizza, CVV Special Pasta, Bombay Grilled Sandwich, Thai Curry, Shakes & Mojitos in Vapi, Gujarat." />
+  <title>Menu | Cafe Ville Villa — Pure Veg Cafe, Vapi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo" id="nav-logo">
+        <img src="images/cafe_logo.png" alt="Cafe Ville Villa Logo" class="logo-img" />
+        <span class="logo-text">Cafe <span class="logo-accent">Ville Villa</span></span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="menu.html" class="nav-link active">Menu</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="testimonials.html" class="nav-link">Reviews</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="contact.html" class="nav-cta">Reserve a Table</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <span class="section-tag">Pure Vegetarian</span>
+    <h1>Our <span class="gradient-text">Menu</span></h1>
+    <p>Every dish is made with fresh ingredients, bold flavors, and a whole lot of love. No onion, no garlic options available on request.</p>
+  </div>
+
+  <!-- VEG NOTE -->
+  <div style="background: rgba(34,197,94,0.08); border-top: 1px solid rgba(34,197,94,0.2); border-bottom: 1px solid rgba(34,197,94,0.2); padding: 14px 24px; text-align: center;">
+    <div class="container">
+      <p style="font-size: 0.875rem; color: #86efac; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <span style="width: 14px; height: 14px; border: 2px solid #22c55e; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <span style="width: 6px; height: 6px; background: #22c55e; border-radius: 50%; display: block;"></span>
+        </span>
+        <strong>100% Pure Vegetarian Restaurant</strong> — All dishes are freshly prepared with high-quality vegetarian ingredients.
+      </p>
+    </div>
+  </div>
+
+  <!-- MENU SECTION -->
+  <section class="menu-section">
+    <div class="container">
+
+      <!-- Filters -->
+      <div class="menu-filters" id="menu-filters">
+        <button class="filter-btn active" data-filter="all" id="filter-all">🍽️ All Items</button>
+        <button class="filter-btn" data-filter="fastfood" id="filter-fastfood">🍕 Fast Food</button>
+        <button class="filter-btn" data-filter="chinese" id="filter-chinese">🥡 Chinese</button>
+        <button class="filter-btn" data-filter="pasta" id="filter-pasta">🍝 Pasta & Noodles</button>
+        <button class="filter-btn" data-filter="beverages" id="filter-beverages">🥤 Beverages</button>
+        <button class="filter-btn" data-filter="combos" id="filter-combos">🎁 Combos</button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid">
+
+        <!-- Fast Food -->
+        <div class="menu-item-card" data-category="fastfood" data-aos="fade-up">
+          <div class="menu-item-img">
+            <img src="images/menu_pizza.png" alt="Mac N Cheese Pizza" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Fast Food • Pizza</div>
+            <div class="menu-item-name">Mac N Cheese Pizza</div>
+            <p class="menu-item-desc">Golden pizza crust loaded with creamy macaroni and four-cheese blend. A CVV signature you can't resist.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 199</span>
+              <span class="menu-item-badge">Chef's Special</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="fastfood" data-aos="fade-up" data-aos-delay="100">
+          <div class="menu-item-img">
+            <img src="images/menu_sandwich.png" alt="Bombay Grilled Sandwich" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Fast Food • Sandwich</div>
+            <div class="menu-item-name">Bombay Grilled Sandwich</div>
+            <p class="menu-item-desc">The classic Mumbai-style grilled sandwich, loaded with masala potato, chutneys, and melted cheese.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 99</span>
+              <span class="menu-item-badge">Street Classic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="fastfood" data-aos="fade-up" data-aos-delay="200">
+          <div class="menu-item-img">
+            <img src="images/hero_food.png" alt="CVV Special Plate" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Fast Food • Special</div>
+            <div class="menu-item-name">CVV Special Platter</div>
+            <p class="menu-item-desc">Our signature platter featuring bite-sized portions of our most popular fast food items — perfect for sharing.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 299</span>
+              <span class="menu-item-badge">Best for Groups</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chinese -->
+        <div class="menu-item-card" data-category="chinese" data-aos="fade-up">
+          <div class="menu-item-img">
+            <img src="images/menu_chinese_bhel.png" alt="Chinese Bhel" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Chinese • Street Fusion</div>
+            <div class="menu-item-name">Chinese Bhel</div>
+            <p class="menu-item-desc">Crispy fried noodles tossed with colorful veggies, tangy sauces, and Indian spices. An Indo-Chinese treat.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 149</span>
+              <span class="menu-item-badge">Top Seller</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="chinese" data-aos="fade-up" data-aos-delay="100">
+          <div class="menu-item-img">
+            <img src="images/menu_pasta.png" alt="Thai Curry with Rice" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Asian • Thai</div>
+            <div class="menu-item-name">Thai Green Curry</div>
+            <p class="menu-item-desc">Aromatic Thai curry with coconut milk, fresh vegetables, and fragrant herbs served with steamed rice.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 219</span>
+              <span class="menu-item-badge">Fan Favourite</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="chinese" data-aos="fade-up" data-aos-delay="200">
+          <div class="menu-item-img">
+            <img src="images/hero_food.png" alt="Indian Spicy Maggi" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Noodles • Street Style</div>
+            <div class="menu-item-name">Indian Spicy Maggi</div>
+            <p class="menu-item-desc">The nostalgic Maggi noodles leveled up with Indian spices, vegetables, and our secret masala blend.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 129</span>
+              <span class="menu-item-badge">Comfort Food</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pasta -->
+        <div class="menu-item-card" data-category="pasta" data-aos="fade-up">
+          <div class="menu-item-img">
+            <img src="images/menu_pasta.png" alt="CVV Special Pasta" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Pasta • Signature</div>
+            <div class="menu-item-name">CVV Special Pasta</div>
+            <p class="menu-item-desc">Our house recipe pasta in a rich, creamy tomato-based sauce with colorful bell peppers and herbs. An absolute must-try.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 179</span>
+              <span class="menu-item-badge">House Special</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="pasta" data-aos="fade-up" data-aos-delay="100">
+          <div class="menu-item-img">
+            <img src="images/menu_pasta.png" alt="Pesto Pasta" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Pasta • Italian</div>
+            <div class="menu-item-name">Basil Pesto Pasta</div>
+            <p class="menu-item-desc">Al dente pasta tossed in homemade basil pesto with cherry tomatoes, pine nuts, and a drizzle of olive oil.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 199</span>
+              <span class="menu-item-badge">New Item</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beverages -->
+        <div class="menu-item-card" data-category="beverages" data-aos="fade-up">
+          <div class="menu-item-img">
+            <img src="images/menu_drinks.png" alt="Signature Mojito" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Beverages • Mocktail</div>
+            <div class="menu-item-name">Signature Virgin Mojito</div>
+            <p class="menu-item-desc">Fresh mint, lime, sugar, and sparkling water — the best Mojito in Vapi! As Dr. Chirag says, "definitely the best in town."</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 99</span>
+              <span class="menu-item-badge">Most Loved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="beverages" data-aos="fade-up" data-aos-delay="100">
+          <div class="menu-item-img">
+            <img src="images/menu_drinks.png" alt="Thick Milkshakes" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Beverages • Shakes</div>
+            <div class="menu-item-name">Thick Milkshakes</div>
+            <p class="menu-item-desc">Indulgent thick shakes in multiple flavors — Mango, Strawberry, Chocolate, Oreo, Butterscotch, and more.</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 149</span>
+              <span class="menu-item-badge">Multiple Flavors</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="beverages" data-aos="fade-up" data-aos-delay="200">
+          <div class="menu-item-img">
+            <img src="images/menu_drinks.png" alt="Special Tea" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Beverages • Hot & Cold</div>
+            <div class="menu-item-name">CVV Special Tea</div>
+            <p class="menu-item-desc">Our award-winning tea blend — aromatic, perfectly spiced, and served piping hot. The locals swear by it!</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 49</span>
+              <span class="menu-item-badge">Award Winner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combos -->
+        <div class="menu-item-card" data-category="combos" data-aos="fade-up">
+          <div class="menu-item-img">
+            <img src="images/hero_food.png" alt="Cafe Combo" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Combo • Value Deal</div>
+            <div class="menu-item-name">Cafe Buddy Combo</div>
+            <p class="menu-item-desc">Any pizza/sandwich + CVV Special Pasta + choice of Mojito or Shake. Perfect for two!</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 399</span>
+              <span class="menu-item-badge">Save ₹80</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item-card" data-category="combos" data-aos="fade-up" data-aos-delay="100">
+          <div class="menu-item-img">
+            <img src="images/menu_drinks.png" alt="Party Combo" loading="lazy" />
+            <div class="menu-item-veg"></div>
+          </div>
+          <div class="menu-item-body">
+            <div class="menu-item-category">Combo • Party Pack</div>
+            <div class="menu-item-name">Party Pack for 4</div>
+            <p class="menu-item-desc">Chinese Bhel, CVV Platter, 4 Mojitos or Shakes. The ultimate hangout deal for groups!</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">₹ 799</span>
+              <span class="menu-item-badge">Group Special</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end menu-grid -->
+
+      <!-- Note -->
+      <div style="text-align: center; margin-top: 56px; padding: 32px; background: rgba(245,158,11,0.05); border: 1px solid rgba(245,158,11,0.15); border-radius: 16px;">
+        <p style="color: var(--text-muted); font-size: 0.875rem; max-width: 540px; margin: 0 auto 16px;">
+          📋 This is a sample of our menu. Prices may vary. For the complete menu and daily specials, please visit us or call us. GST extra as applicable.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="tel:+916359166555" class="btn-primary" id="call-order-btn">📞 Call to Order</a>
+          <a href="contact.html" class="btn-outline" id="visit-us-btn">Visit Us</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="images/cafe_logo.png" alt="CVV Logo" />
+          <span>Cafe Ville Villa</span>
+        </div>
+        <p>A vibrant pure vegetarian cafe and casual dining experience in the heart of Vapi, Gujarat.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram" class="social-link" id="instagram-footer">📷</a>
+          <a href="#" aria-label="Facebook" class="social-link" id="facebook-footer">👍</a>
+          <a href="tel:+916359166555" aria-label="Phone" class="social-link" id="phone-footer">📞</a>
+        </div>
+      </div>
+      <div class="footer-nav">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="testimonials.html">Reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-hours">
+        <h4>Opening Hours</h4>
+        <div class="hours-table">
+          <div class="hours-row"><span>Monday – Sunday</span><span>11:00 AM – 11:00 PM</span></div>
+          <div class="hours-row highlight"><span>Every Day</span><span>Open 365 Days</span></div>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>📍 Shop No. 6, 7, 9, 1st Floor, The Grand Edge Comm., NH8, Gunjan Road, Vapi, Gujarat 396195</p>
+        <p>📞 <a href="tel:+916359166555">+91 63591 66555</a></p>
+        <p>📞 <a href="tel:+919892951487">+91 98929 51487</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2018 – 2025 Cafe Ville Villa. All Rights Reserved. Owned by Palak Shah & Anmol Gawde.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>
