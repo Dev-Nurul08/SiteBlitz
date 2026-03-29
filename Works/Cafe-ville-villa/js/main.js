@@ -12,12 +12,23 @@ document.addEventListener('DOMContentLoaded', function () {
   if (preloader) {
     const dismissPreloader = () => {
       preloader.classList.add('hidden');
-      document.body.style.overflow = '';
+      sessionStorage.setItem('cvv_preloader_shown', '1');
+      // Only restore scroll if the mobile menu is NOT open
+      if (!document.body.classList.contains('menu-open')) {
+        document.body.style.overflow = '';
+      }
     };
-    window.addEventListener('load', () => setTimeout(dismissPreloader, 2200));
-    // Hard fallback — always free scroll after 3.5s
-    setTimeout(dismissPreloader, 3500);
-    document.body.style.overflow = 'hidden'; // locked only during preload
+
+    // Skip preloader on return visits within the same session
+    if (sessionStorage.getItem('cvv_preloader_shown')) {
+      preloader.classList.add('hidden');
+      document.body.style.overflow = '';
+    } else {
+      window.addEventListener('load', () => setTimeout(dismissPreloader, 800));
+      // Hard fallback — always free scroll after 1.8s
+      setTimeout(dismissPreloader, 1800);
+      document.body.style.overflow = 'hidden'; // locked only during preload
+    }
   } else {
     document.body.style.overflow = '';
   }
@@ -58,6 +69,19 @@ document.addEventListener('DOMContentLoaded', function () {
   const navLinks  = document.getElementById('nav-links');
   let overlay = document.querySelector('.nav-overlay');
 
+  // Move nav-links to <body> so it is independent of navbar's stacking context.
+  // This prevents position:fixed from being clipped/contained by the navbar.
+  if (navLinks && window.innerWidth <= 768) {
+    document.body.appendChild(navLinks);
+
+    // Inject close (×) button inside the panel
+    const closeBtn = document.createElement('button');
+    closeBtn.setAttribute('aria-label', 'Close menu');
+    closeBtn.id = 'nav-close-btn';
+    closeBtn.innerHTML = '&times;';
+    navLinks.insertBefore(closeBtn, navLinks.firstChild);
+  }
+
   if (!overlay) {
     overlay = document.createElement('div');
     overlay.classList.add('nav-overlay');
@@ -68,6 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
     hamburger.classList.add('open');
     navLinks.classList.add('open');
     overlay.classList.add('show');
+    document.body.classList.add('menu-open');
     document.body.style.overflow = 'hidden';
   }
 
@@ -75,17 +100,34 @@ document.addEventListener('DOMContentLoaded', function () {
     hamburger.classList.remove('open');
     navLinks.classList.remove('open');
     overlay.classList.remove('show');
+    document.body.classList.remove('menu-open');
     document.body.style.overflow = '';
   }
 
   if (hamburger) {
-    hamburger.addEventListener('click', () => {
+    const toggleMenu = (e) => {
+      e.stopPropagation();
       if (hamburger.classList.contains('open')) closeMenu();
       else openMenu();
-    });
+    };
+    hamburger.addEventListener('click', toggleMenu);
+    hamburger.addEventListener('touchend', (e) => { e.preventDefault(); toggleMenu(e); }, { passive: false });
+  }
+
+  // Wire the injected close button
+  const navCloseBtn = document.getElementById('nav-close-btn');
+  if (navCloseBtn) {
+    navCloseBtn.addEventListener('click', closeMenu);
+    navCloseBtn.addEventListener('touchend', (e) => { e.preventDefault(); closeMenu(); }, { passive: false });
   }
 
   overlay.addEventListener('click', closeMenu);
+  overlay.addEventListener('touchend', closeMenu);
+
+  // Close menu on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && hamburger && hamburger.classList.contains('open')) closeMenu();
+  });
 
   // Close menu on nav link click (mobile)
   document.querySelectorAll('.nav-link, .nav-cta').forEach(link => {

@@ -131,7 +131,7 @@ ul { list-style: none; }
   height: 100%;
   background: var(--primary);
   border-radius: 9999px;
-  animation: preloader-fill 2s ease-in-out forwards;
+  animation: preloader-fill 1.2s ease-in-out forwards;
 }
 
 @keyframes preloader-fill {
@@ -276,8 +276,11 @@ ul { list-style: none; }
   background: none;
   border: none;
   cursor: pointer;
-  padding: 4px;
-  z-index: 1100;
+  padding: 8px;
+  position: relative;
+  z-index: 1200;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .hamburger span {
@@ -287,6 +290,7 @@ ul { list-style: none; }
   background: var(--text);
   border-radius: 9999px;
   transition: var(--transition);
+  pointer-events: none;
 }
 
 .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -1628,45 +1632,94 @@ ul { list-style: none; }
 }
 
 @media (max-width: 768px) {
-  /* Navbar mobile */
+  /* Navbar mobile — solid background, NO backdrop-filter
+     (backdrop-filter on a fixed parent breaks position:fixed children) */
+  .navbar {
+    background: rgba(13,12,10,0.98);
+    padding: 14px 0;
+  }
   .hamburger { display: flex; }
 
+  /* nav-links is moved to <body> via JS, so it is fully independent of navbar stacking context */
   .nav-links {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
-    width: 75vw;
+    width: 82vw;
     max-width: 320px;
-    background: rgba(13,12,10,0.98);
-    backdrop-filter: blur(20px);
+    background: #0f0e0c;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 32px;
-    gap: 8px;
-    border-left: 1px solid var(--dark-4);
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
+    gap: 0;
+    border-left: 1px solid rgba(245,158,11,0.18);
     transform: translateX(100%);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 1050;
+    overflow-y: auto;
+    box-shadow: -12px 0 48px rgba(0,0,0,0.7);
   }
 
   .nav-links.open {
     transform: translateX(0);
   }
 
-  .nav-link {
-    font-size: 1.1rem;
-    padding: 12px 0;
-    width: 100%;
-    border-bottom: 1px solid var(--dark-4);
+  /* Branded header strip inside panel */
+  .nav-links::before {
+    content: 'Cafe Ville Villa';
+    display: block;
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid rgba(245,158,11,0.12);
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
   }
 
+  /* All li items in mobile panel */
+  .nav-links li {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .nav-links li:last-child {
+    border-bottom: none;
+    padding: 20px 24px 28px;
+  }
+
+  .nav-link {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 16px 28px;
+    width: 100%;
+    color: var(--text-muted);
+    border-bottom: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s, background 0.2s, padding-left 0.2s;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--primary);
+    background: rgba(245,158,11,0.06);
+    padding-left: 36px;
+  }
+
+  .nav-link::after { display: none; }
+
   .nav-cta {
-    margin-top: 16px;
+    display: flex;
     width: 100%;
     text-align: center;
     justify-content: center;
+    margin-top: 0;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
   }
 
   /* Sections */
@@ -1763,9 +1816,19 @@ ul { list-style: none; }
   background: rgba(0,0,0,0.6);
   z-index: 1040;
   backdrop-filter: blur(4px);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
 }
 
-.nav-overlay.show { display: block; }
+.nav-overlay.show {
+  display: block;
+  animation: overlayFadeIn 0.3s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 
 /* =========== FORM SUCCESS MESSAGE =========== */
 .form-success {
@@ -1793,4 +1856,51 @@ ul { list-style: none; }
 .form-success p {
   color: var(--text-muted);
   font-size: 0.875rem;
+}
+
+/* =========== MOBILE NAV CLOSE BUTTON =========== */
+#nav-close-btn {
+  display: none; /* hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  #nav-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Stick to top-right inside the sliding panel */
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    background: rgba(245,158,11,0.12);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 50%;
+    color: var(--primary);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    z-index: 1055;
+    /* Hidden until menu is open */
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+  }
+
+  /* Show when menu is open */
+  body.menu-open #nav-close-btn {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    transition: opacity 0.25s ease 0.15s, transform 0.25s ease 0.15s, background 0.2s;
+  }
+
+  #nav-close-btn:hover,
+  #nav-close-btn:active {
+    background: rgba(245,158,11,0.25);
+    transform: scale(1.12) rotate(90deg);
+  }
 }

@@ -203,7 +203,7 @@
     };
 
     // Start after preloader
-    setTimeout(type, 2600);
+    setTimeout(type, 1000);
   }
 
   // ========================
